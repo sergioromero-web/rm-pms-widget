@@ -302,7 +302,7 @@ ul.todo li,ul.todo li.l0,ul.todo li.l1{box-shadow:none !important;padding:14px 0
 .bcard .nt{margin-top:4px;color:var(--sub)}
 @media (max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.bcol{border-left:0;padding-left:0}}
 .pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:14px}
-.pstats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pstats{grid-template-columns:repeat(6,minmax(0,1fr))}
 .pstats > button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 22px;border-left:1px solid var(--line)} .pstats > button:first-child{border-left:0;border-radius:14px 0 0 14px} .pstats > button:last-child{border-radius:0 14px 14px 0}
 .pstats > button:hover{background:#F6F6FB} .pstats > button.on{background:#EEEDFE;box-shadow:inset 0 -3px 0 #0A0876} .pstats > button:focus-visible{outline:2px solid #0A0876;outline-offset:-2px}
 .pfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px} .pfilters label{font-size:12px;color:var(--sub);display:flex;gap:6px;align-items:center}
@@ -441,6 +441,39 @@ ul.hlist{list-style:none;margin:10px 0 0;padding:0}
 ul.hlist li{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)} ul.hlist li:last-child{border-bottom:0}
 .hwho{display:flex;flex-direction:column;gap:2px;align-items:flex-start} .hwho .linkbtn{text-align:left}
 @media (max-width:900px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))} ul.hlist li{grid-template-columns:1fr} .tabs button{height:44px}}
+/* ===== v0.8: one badge style, phase and category colours, icons, occupancy ===== */
+:root{ --pre:#3538cd; --pre-bg:#eef4ff; --live:#067647; --live-bg:#ecfdf3; --post:#475467; --post-bg:#f2f4f7; }
+.pill,.pill.p-ok,.pill.p-bad,.pill.p-week,.pill.p-fin,.pill.p-plan,.pill.p-urgent,.pill.p-rev{border:0 !important;border-radius:6px !important;padding:2px 8px !important;font-size:11px !important;font-weight:600 !important}
+.pill::before{display:none !important}
+.pill.p-ok{background:var(--ok-bg) !important;color:var(--ok) !important} .pill.p-bad,.pill.p-urgent{background:var(--bad-bg) !important;color:var(--bad) !important}
+.pill.p-week,.pill.p-rev{background:var(--warn-bg) !important;color:var(--warn) !important} .pill.p-fin{background:#f2f2f6 !important;color:var(--sub) !important} .pill.p-plan{background:var(--brand-soft) !important;color:var(--brand) !important}
+.ph{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;margin-right:6px}
+.ph-pre{background:var(--pre-bg);color:var(--pre)} .ph-live{background:var(--live-bg);color:var(--live)} .ph-post{background:var(--post-bg);color:var(--post)}
+.sgrp > span{display:inline-flex;align-items:center;gap:6px} .sgrp > span::before{content:"";width:8px;height:8px;border-radius:2px;background:#d0d5dd}
+.sgrp.g-ph-pre > span::before{background:var(--pre)} .sgrp.g-ph-live > span::before{background:var(--live)} .sgrp.g-ph-post > span::before{background:var(--post)}
+.ico{flex:none;vertical-align:-3px}
+.kpi{position:relative} .kpi > .ico{position:absolute;top:18px;right:18px;width:18px;height:18px;color:#98a2b3}
+.kpi.alert > .ico{color:var(--bad)} .kpi.soon > .ico{color:var(--amber)}
+.kpi .n::before{display:none !important}
+.catg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;width:104px;flex:none}
+.catg .ico{width:22px;height:22px;padding:4px;border-radius:6px}
+.c-keys{color:#3538cd} .c-keys .ico{background:#eef4ff} .c-payments{color:#0e7490} .c-payments .ico{background:#ecfdff}
+.c-stay{color:#067647} .c-stay .ico{background:#ecfdf3} .c-extensions{color:#6927da} .c-extensions .ico{background:#f4f3ff}
+.c-deposits{color:#c11574} .c-deposits .ico{background:#fdf2fa} .c-data{color:#475467} .c-data .ico{background:#f2f4f7} .c-finance{color:#0a0777} .c-finance .ico{background:var(--brand-soft)}
+.occgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;margin-top:16px;align-items:start}
+.occfig{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center} .occfig .minor{grid-column:1/-1;margin:0;font-size:12px}
+.ring{width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--rc,var(--live)) calc(var(--p)*1%), #eaecf0 0);display:grid;place-items:center}
+.ring span{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;font-weight:600}
+.occfig dl{margin:0;display:flex;flex-direction:column;gap:8px} .occfig dl div{display:flex;flex-direction:column} .occfig dt{font-size:12px;color:var(--sub)} .occfig dd{margin:0;font-size:16px;font-weight:600} .occfig dd.bad{color:var(--bad)}
+ul.vbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.vbars li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 48px 80px;gap:12px;align-items:center}
+.vn{display:flex;flex-direction:column;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .vn .minor{font-size:11px;font-weight:400}
+.vb{height:8px;border-radius:4px;background:#f2f4f7;overflow:hidden} .vb i{display:block;height:100%;background:#f79009;border-radius:4px}
+.vd{font-size:12px;color:var(--sub);text-align:right} .vc{font-size:13px;font-weight:600;text-align:right}
+.pocc{padding:18px 22px;border-left:1px solid var(--line);background:#fcfcfd;border-radius:0 14px 14px 0} .pocc .v{margin:0;font-size:26px;font-weight:600;color:var(--live)} .pocc .l{margin:2px 0 0;font-size:12px;color:var(--sub)}
+.pstats > button:last-of-type{border-radius:0}
+.pnext .vac{color:#b54708;font-size:12px;font-weight:600;margin:0 0 4px !important}
+@media (max-width:900px){.occgrid{grid-template-columns:1fr} ul.vbars li{grid-template-columns:1fr 60px 70px} .vb{display:none}}
 </style>
 </head>
 <body>
@@ -549,7 +582,7 @@ async function load(){
       coqlAll("select " + TEN_FIELDS + " from RM_Tenancies where id is not null order by Move_in_Date asc"),
       coqlAll("select " + FEE_FIELDS + " from RM_Fee_Lines where id is not null order by Service_Month asc")
     ]);
-    try { S.props = await coqlAll("select Name, Listing_ID, Rentable_Unit_IDs, Landlord, Landlord.Account_Name, Preferences_Submitted_On, Insurance_24h_Phone, Property_Name, SG_Next_Available, SG_Availability, SG_Availability_Updated, Inventory_Upload_Link, Inventory_Received_On, Inventory_Files, Listing, Listing.Listing_Published, Listing.City from RM_Properties where id is not null"); S.props.forEach(p => { if (p.Landlord && p["Landlord.Account_Name"]) p.Landlord.name = p["Landlord.Account_Name"]; });
+    try { S.props = await coqlAll("select Name, Listing_ID, Rentable_Unit_IDs, Landlord, Landlord.Account_Name, Preferences_Submitted_On, Insurance_24h_Phone, Property_Name, SG_Next_Available, SG_Availability, SG_Availability_Updated, Inventory_Upload_Link, Inventory_Received_On, Inventory_Files, Listing, Listing.Listing_Published, Listing.City, Listing.Current_SAH_Price, Listing.Max_rent_price, Listing.Total_Rentable_Units from RM_Properties where id is not null"); S.props.forEach(p => { if (p.Landlord && p["Landlord.Account_Name"]) p.Landlord.name = p["Landlord.Account_Name"]; });
       // Only properties we really manage: linked to a landlord and with the listing published in Stargate (archived or unpublished listings are hidden)
       S.props = S.props.filter(p => p.Landlord && p.Listing && p["Listing.Listing_Published"] === true); } catch(e) { S.props = []; }
     // COQL returns lookups as {id} only: copy the names selected with dot notation into them
@@ -779,12 +812,12 @@ function stagePanel(ten){
     <div class="sph"><h2 id="h-sp">Tenancies by stage</h2><p>${open.length} open · ${ten.filter(t => t.Stage === "Closed").length} closed</p></div>
     <div class="stabs" role="group" aria-label="Choose a stage">
       <div class="sgrp"><span>Quick view</span><div>${tab("att", "Needs attention", att.length, att.length ? " att" : "")}${tab("all", "All open", open.length)}</div></div>
-      ${groups.map(([g, sts]) => `<div class="sgrp"><span>${esc(g)}</span><div>${sts.map(st => tab(st, st, open.filter(t => t.Stage === st).length)).join("")}</div></div>`).join("")}
+      ${groups.map(([g, sts]) => `<div class="sgrp g-${phaseOf(sts[0])}"><span>${esc(g)}</span><div>${sts.map(st => tab(st, st, open.filter(t => t.Stage === st).length)).join("")}</div></div>`).join("")}
     </div>
     ${list.length ? `<ul class="slist" aria-label="${list.length} tenancies ${esc(label)}">${list.map(t => { const iss = issueOf(t); return `<li class="srow">
         <div class="who">${who(t)}</div>
         <div class="when">${whenOf(t)}</div>
-        <div class="todo2">${iss ? `<span class="iss">${esc(iss)}</span><br>` : ""}${S.jsel === "att" || S.jsel === "all" ? `<span class="st">${esc(t.Stage)}</span>` : ""}${esc(todoOf(t))}</div>
+        <div class="todo2">${iss ? `<span class="iss">${esc(iss)}</span><br>` : ""}${S.jsel === "att" || S.jsel === "all" ? `<span class="ph ${phaseOf(t.Stage)}">${esc(t.Stage)}</span>` : ""}${esc(todoOf(t))}</div>
         <div><button type="button" class="btn" data-open="${esc(t.id)}">Open</button></div>
       </li>`; }).join("")}</ul>` : `<p class="sempty">${S.jsel === "att" ? "Nothing needs attention right now." : "No tenancies " + esc(label) + "."}</p>`}
   </section>`;
@@ -813,12 +846,14 @@ function renderOverview(){
   ${staleBanner()}
   ${stagePanel(ten)}
   <section class="kpis k5" aria-label="Key figures">
-    <button type="button" class="kpi click${active ? "" : " quiet"}" data-go="tenancies"><p class="l">Active tenancies</p><p class="v">${active}</p><p class="n">${open.length} open · ${ten.length} in total</p></button>
-    <button type="button" class="kpi click${dueNow ? " alert" : " quiet"}" data-filter="all"><p class="l">To do today</p><p class="v">${dueNow}</p><p class="n" ${dueNow ? 'style="color:var(--bad)"' : ""}>${dueNow ? "due or overdue" : "nothing due"} · ${all.length} open</p></button>
-    <button type="button" class="kpi click${blocked ? " alert" : moveIns.length ? " soon" : " quiet"}" data-filter="keys"><p class="l">Move-ins · 14 days</p><p class="v">${moveIns.length}</p><p class="n" ${blocked ? 'style="color:var(--bad)"' : ""}>${blocked ? blocked + " not ready for the keys" : "all ready for the keys"}</p></button>
-    <button type="button" class="kpi click${arrears.length ? " alert" : " quiet"}" data-filter="payments"><p class="l">Overdue rent</p><p class="v">${eur(sum(arrears, t => overdueOf(t).amount))}</p><p class="n" ${arrears.length ? 'style="color:var(--bad)"' : ""}>${arrears.length} tenancy(ies)</p></button>
-    ${(() => { const act = dealsToAct(); return `<button type="button" class="kpi click${act.length ? " alert" : " quiet"}" data-go="bookings"><p class="l">Bookings to act on</p><p class="v">${act.length}</p><p class="n" ${act.length ? 'style="color:var(--bad)"' : ""}>${act.length ? "landlord answer or payment pending" : "no requests waiting"}</p></button>`; })()}
+    ${(() => { const o = occStats(); return `<button type="button" class="kpi click${o.units ? (o.pct < 50 ? " alert" : o.pct < 80 ? " soon" : "") : " quiet"}" data-go="properties">${ico("home")}<p class="l">Occupancy today</p><p class="v">${o.units ? o.pct + "%" : "—"}</p><p class="n">${o.occ} of ${o.units} units let · ${o.free} free now</p></button>`; })()}
+    <button type="button" class="kpi click${dueNow ? " alert" : " quiet"}" data-filter="all">${ico("check")}<p class="l">To do today</p><p class="v">${dueNow}</p><p class="n" ${dueNow ? 'style="color:var(--bad)"' : ""}>${dueNow ? "due or overdue" : "nothing due"} · ${all.length} open</p></button>
+    <button type="button" class="kpi click${blocked ? " alert" : moveIns.length ? " soon" : " quiet"}" data-filter="keys">${ico("key")}<p class="l">Move-ins · 14 days</p><p class="v">${moveIns.length}</p><p class="n" ${blocked ? 'style="color:var(--bad)"' : ""}>${blocked ? blocked + " not ready for the keys" : "all ready for the keys"}</p></button>
+    <button type="button" class="kpi click${arrears.length ? " alert" : " quiet"}" data-filter="payments">${ico("euro")}<p class="l">Overdue rent</p><p class="v">${eur(sum(arrears, t => overdueOf(t).amount))}</p><p class="n" ${arrears.length ? 'style="color:var(--bad)"' : ""}>${arrears.length} tenancy(ies)</p></button>
+    ${(() => { const act = dealsToAct(); return `<button type="button" class="kpi click${act.length ? " alert" : " quiet"}" data-go="bookings">${ico("inbox")}<p class="l">Bookings to act on</p><p class="v">${act.length}</p><p class="n" ${act.length ? 'style="color:var(--bad)"' : ""}>${act.length ? "landlord answer or payment pending" : "no requests waiting"}</p></button>`; })()}
   </section>
+
+  ${occPanel()}
 
   ${tasksPanel()}
 
@@ -836,7 +871,7 @@ function renderOverview(){
         ${["all","keys","payments","stay","extensions","deposits","data","finance"].filter(c => c === "all" || counts[c] || S.filt.type === c).map(c => `<button type="button" class="fchip" data-ftype="${c}" aria-pressed="${S.filt.type === c}">${c === "all" ? "All" : CAT[c]}${c === "all" ? ` · ${all.length}` : (counts[c] ? ` · ${counts[c]}` : "")}</button>`).join("")}
 
       </div>
-      ${items.length ? `<ul class="todo">${items.slice(0,12).map(i => { const dl = dueLabel(i.due), lvl = i.due === null ? 2 : (i.due <= 2 ? 0 : (i.due <= 7 ? 1 : 2)); const body = `<b>${esc(i.t ? i.t.Name : "Finance")}</b> · ${esc(i.text)}`; return `<li class="l${lvl}"><span class="pill p-fin cat">${esc(CAT[i.cat])}</span>${i.sub ? `<details><summary>${body}</summary><ul class="sublist">${i.sub.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : `<span class="t">${body}</span>`}<span class="due ${dl.cls}">${esc(dl.txt)}</span>${i.t ? `<button class="linkbtn" type="button" data-open="${i.t.id}">Open</button>` : `<button class="linkbtn" type="button" data-go="finance">Open</button>`}</li>`; }).join("")}</ul>${items.length > 12 ? `<p class="minor" style="margin:10px 0 0">+ ${items.length - 12} more</p>` : ""}` : `<p class="empty">Nothing pending${S.filt.type !== "all" || S.filt.scope !== "all" ? " for this filter" : " today"}.</p>`}
+      ${items.length ? `<ul class="todo">${items.slice(0,12).map(i => { const dl = dueLabel(i.due), lvl = i.due === null ? 2 : (i.due <= 2 ? 0 : (i.due <= 7 ? 1 : 2)); const body = `<b>${esc(i.t ? i.t.Name : "Finance")}</b> · ${esc(i.text)}`; return `<li class="l${lvl}"><span class="catg c-${i.cat}">${ico(CATICO[i.cat])}${esc(CAT[i.cat])}</span>${i.sub ? `<details><summary>${body}</summary><ul class="sublist">${i.sub.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : `<span class="t">${body}</span>`}<span class="due ${dl.cls}">${esc(dl.txt)}</span>${i.t ? `<button class="linkbtn" type="button" data-open="${i.t.id}">Open</button>` : `<button class="linkbtn" type="button" data-go="finance">Open</button>`}</li>`; }).join("")}</ul>${items.length > 12 ? `<p class="minor" style="margin:10px 0 0">+ ${items.length - 12} more</p>` : ""}` : `<p class="empty">Nothing pending${S.filt.type !== "all" || S.filt.scope !== "all" ? " for this filter" : " today"}.</p>`}
     </section>
     <section class="panel" aria-labelledby="h-ag"><h2 id="h-ag">Next 30 days</h2><p class="sub">Move-ins, move-outs, rent due, payouts and Finance dates</p>
       ${Object.keys(evDays).length ? `<ol class="agenda">${Object.keys(evDays).slice(0,10).map(dk => { const x = d(dk); return `<li class="day"><div class="date"><b>${x.getDate()}</b>${esc(x.toLocaleDateString("en-GB",{weekday:"short",month:"short"}))}</div><div class="evs">${evDays[dk].map(e => `<div class="ev"><span class="dot ${e.k}" aria-hidden="true"></span>${e.id ? `<button class="linkbtn" type="button" data-open="${e.id}" style="padding:0;text-align:left;font-weight:500">${esc(e.txt)}</button>` : esc(e.txt)}</div>`).join("")}</div></li>`; }).join("")}</ol>
@@ -970,7 +1005,7 @@ function renderTenancies(){
   const ten = visibleTenancies();
   $("#view").innerHTML = `${topBar("Tenancies", ten.length + " tenancy(ies) · " + syncLine())}
   <section class="panel"><div class="tblwrap"><table><thead><tr><th>Tenancy</th><th>Landlord</th><th>Booking</th><th>Stage</th><th>Move-in</th><th>Move-out</th><th class="r">Rent</th><th>Vetting</th><th>Key gate</th><th class="r">Overdue rent</th><th class="r">Fees (whole stay)</th></tr></thead><tbody>
-  ${ten.map(t => { const gp = gapsOf(t), w = gp.length ? Math.min(...gp.map(x => x.lvl)) : 0; return `<tr><td style="white-space:nowrap"><button class="linkbtn" type="button" data-open="${t.id}" style="padding:0">${esc(t.Name)}</button>${gp.length ? `<span class="gdot g${w}" title="${esc(gp.length + " data gap(s): " + gp.map(x => x.txt).join(" · "))}" aria-label="${gp.length} data gaps"></span>` : ""}</td><td>${esc(nameOf(t.Landlord))}</td><td>${esc(t.Booking_Reference || "—")}</td><td>${esc(t.Stage)}</td><td>${fmt(t.Move_in_Date)}</td><td>${fmt(t.Planned_Move_out_Date)}</td><td class="r">${eur(t.Monthly_Rent)}</td><td>${!t.Booking ? '<span class="minor">n/a</span>' : `<span class="pill ${t.Vetting_Status === "Accepted" ? "p-ok" : t.Vetting_Status === "Declined" ? "p-bad" : "p-fin"}">${esc(t.Vetting_Status || "Pending")}</span>`}</td><td>${gateBar(t)}</td><td class="r" style="color:${overdueOf(t) ? "var(--bad)" : "inherit"}">${overdueOf(t) ? eur(overdueOf(t).amount) : "—"}</td><td class="r">${eur(sum(S.fees.filter(f => f.Tenancy && f.Tenancy.id === t.id && f.Status !== "Cancelled"), f => f.Fee_Amount))}</td></tr>`; }).join("") || `<tr><td colspan="11" class="empty">No tenancies match.</td></tr>`}
+  ${ten.map(t => { const gp = gapsOf(t), w = gp.length ? Math.min(...gp.map(x => x.lvl)) : 0; return `<tr><td style="white-space:nowrap"><button class="linkbtn" type="button" data-open="${t.id}" style="padding:0">${esc(t.Name)}</button>${gp.length ? `<span class="gdot g${w}" title="${esc(gp.length + " data gap(s): " + gp.map(x => x.txt).join(" · "))}" aria-label="${gp.length} data gaps"></span>` : ""}</td><td>${esc(nameOf(t.Landlord))}</td><td>${esc(t.Booking_Reference || "—")}</td><td><span class="ph ${phaseOf(t.Stage)}">${esc(t.Stage)}</span></td><td>${fmt(t.Move_in_Date)}</td><td>${fmt(t.Planned_Move_out_Date)}</td><td class="r">${eur(t.Monthly_Rent)}</td><td>${!t.Booking ? '<span class="minor">n/a</span>' : `<span class="pill ${t.Vetting_Status === "Accepted" ? "p-ok" : t.Vetting_Status === "Declined" ? "p-bad" : "p-fin"}">${esc(t.Vetting_Status || "Pending")}</span>`}</td><td>${gateBar(t)}</td><td class="r" style="color:${overdueOf(t) ? "var(--bad)" : "inherit"}">${overdueOf(t) ? eur(overdueOf(t).amount) : "—"}</td><td class="r">${eur(sum(S.fees.filter(f => f.Tenancy && f.Tenancy.id === t.id && f.Status !== "Cancelled"), f => f.Fee_Amount))}</td></tr>`; }).join("") || `<tr><td colspan="11" class="empty">No tenancies match.</td></tr>`}
   </tbody></table></div></section>
   <div class="two">
     <section class="panel" aria-labelledby="h-vac"><h2 id="h-vac">Upcoming vacancies</h2><p class="sub">Tenancies ending in the next 60 days</p>${vacancies(ten)}</section>
@@ -1143,7 +1178,7 @@ function renderProperties(){
     const unitsTxt = String(p.Rentable_Unit_IDs || p.Listing_ID || "").replace(/[;,]\s*/g, " · ");
     return `<article class="pcard">
       <div class="pinfo"><p class="pn">${esc(p.Property_Name || p.Name)}</p><p class="minor">${esc(p.Name)} · ${esc(llName(p))}${unitsTxt ? " · unit " + esc(unitsTxt) : ""} · ${p.Inventory_Received_On ? "inventory received " + fmt(String(p.Inventory_Received_On).slice(0,10)) : '<span style="color:var(--alert)">no inventory yet</span>'}</p></div>
-      <div class="pnext">${s.k === 1 ? `<p class="pd">${fmt(p.SG_Next_Available)}</p><p class="${n <= 30 ? "soon" : "minor"}">${when(n)}</p>` : `<span class="pill p-fin">${esc(s.label)}</span>`}</div>
+      <div class="pnext">${(() => { const v = vacOf(p); return v && v.freeDays ? `<p class="vac">${v.freeDays} free days in 90${v.cost ? " · ~" + eur0(v.cost) : ""}</p>` : ""; })()}${s.k === 1 ? `<p class="pd">${fmt(p.SG_Next_Available)}</p><p class="${n <= 30 ? "soon" : "minor"}">${when(n)}</p>` : `<span class="pill p-fin">${esc(s.label)}</span>`}</div>
       <div class="pact"><a class="linkbtn" href="${recUrl("CustomModule92", p.id)}" target="_blank" rel="noopener">Open</a></div>
       ${units.length ? `<div class="ptl">${units.map(u => `<div class="urow"><span class="ulab">${units.length > 1 ? "Unit " + esc(u.id) : ""}${u.min ? `<span class="minor">${units.length > 1 ? " · " : ""}min. stay ${u.min} d</span>` : ""}</span>${u.error ? `<span class="pill p-bad">${esc(u.error)}</span>` : bar(u)}</div>`).join("")}${axis}<p class="pfoot">${fresh(p.SG_Availability_Updated)}</p></div>` : ""}
     </article>`;
@@ -1152,7 +1187,7 @@ function renderProperties(){
   $("#view").innerHTML = `
   ${topBar("Properties", "Availability from Spotahome bookings · synced daily at 07:00")}
   <section class="pstats" aria-label="Availability summary: click to filter">
-    ${stat("now", g.now, "Available now")}${stat("m1", g.m1, "Within 30 days")}${stat("m3", g.m3, "In 1–3 months")}${stat("later", g.later, "Later")}${stat("nodate", g.nodate, "No date yet")}
+    ${stat("now", g.now, "Available now")}${stat("m1", g.m1, "Within 30 days")}${stat("m3", g.m3, "In 1–3 months")}${stat("later", g.later, "Later")}${stat("nodate", g.nodate, "No date yet")}${(() => { const o = occStats(); return `<div class="pocc"><p class="v" style="color:${o.pct >= 80 ? "var(--live)" : o.pct >= 50 ? "var(--amber)" : "var(--bad)"}">${o.units ? o.pct + "%" : "—"}</p><p class="l">Occupancy · ${o.occ}/${o.units} units</p></div>`; })()}
   </section>
   <div class="pfilters" role="group" aria-label="Filter properties">
     <label>City <select id="pfCity"><option value="">All</option>${cities.map(c => `<option${S.pf.city === c ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
@@ -1452,6 +1487,76 @@ async function changeStage(t, stage, el){
   catch(e) { el.value = t.Stage; showErr("Could not change the stage: " + e.message); }
 }
 
+/* ===== v0.8: occupancy, vacancy cost, phase colours, icons ===== */
+const PHASE = { "Confirmed":"pre","Contract sent":"pre","Contract signed":"pre","Ready for move-in":"pre","Active":"live","Ending":"live","Moved out":"post","Closed":"post","Cancelled":"post" };
+const phaseOf = st => "ph-" + (PHASE[st] || "post");
+const eur0 = v => new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number(v || 0));
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3"/><path d="M16 7l3 3"/>',
+  euro:'<path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h9"/><path d="M4 14h9"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+  stay:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+  cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>'
+};
+const ico = k => `<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ""}</svg>`;
+const CATICO = { keys:"key", payments:"euro", stay:"stay", extensions:"cal", deposits:"shield", data:"data", finance:"doc" };
+
+/* Monthly price of a property: listing price in the CRM, else the rent of its last tenancy */
+function priceOf(p){
+  const lp = Number(p["Listing.Current_SAH_Price"] || p["Listing.Max_rent_price"] || 0);
+  if (lp) return lp;
+  const t = S.tenancies.filter(x => (x.RM_Property && x.RM_Property.id === p.id) || (x.Listing_ID && String(x.Listing_ID) === String(p.Listing_ID))).sort((a,b) => String(b.Move_in_Date).localeCompare(String(a.Move_in_Date)))[0];
+  return t ? Number(t.Monthly_Rent || 0) : 0;
+}
+/* Vacancy of one property over the next 90 days, from the Stargate availability */
+function vacOf(p){
+  const units = parseAvail(p.SG_Availability).filter(u => !u.error);
+  if (!units.length) return null;
+  const t0 = today(), H = 90, t1 = new Date(t0.getTime() + H * 86400000), DAY = 86400000;
+  let freeDays = 0, occNow = 0, freeNow = 0;
+  for (const u of units) {
+    const segs = u.free.length ? u.free : (u.next ? [{ a:u.next, b:null }] : []);
+    for (const f of segs) { const a = Math.max(t0, d(f.a)), b = Math.min(t1, f.b ? d(f.b) : t1); if (b > a) freeDays += Math.round((b - a) / DAY); }
+    const busy = u.occ.some(o => d(o.a) <= t0 && (!o.b || d(o.b) > t0)) || (u.next && days(u.next) > 0 && !u.free.some(f => d(f.a) <= t0 && (!f.b || d(f.b) > t0)));
+    if (busy) occNow++; else freeNow++;
+  }
+  const price = priceOf(p), perUnit = units.length > 1 ? price / units.length : price;
+  return { units: units.length, occNow, freeNow, freeDays, price, cost: perUnit ? Math.round(freeDays * perUnit / 30.44) : 0 };
+}
+function occStats(){
+  let units = 0, occ = 0, free = 0, freeDays = 0, cost = 0, priced = 0, withData = 0; const rows = [];
+  for (const p of (S.props || [])) {
+    if (/test/i.test(nameOf(p.Landlord))) continue;
+    const v = vacOf(p); if (!v) continue;
+    withData++; units += v.units; occ += v.occNow; free += v.freeNow; freeDays += v.freeDays; cost += v.cost; if (v.price) priced++;
+    rows.push({ p, v });
+  }
+  return { units, occ, free, freeDays, cost, priced, withData, total:(S.props || []).length, pct: units ? Math.round(occ / units * 100) : 0, rows };
+}
+function occPanel(){
+  const o = occStats(); if (!o.units) return "";
+  const empty = o.rows.filter(r => r.v.freeDays > 0).sort((a,b) => b.v.cost - a.v.cost || b.v.freeDays - a.v.freeDays).slice(0, 6);
+  const maxD = Math.max(1, ...empty.map(r => r.v.freeDays));
+  return `<section class="panel occ" aria-labelledby="h-occ">
+    <div class="top" style="align-items:flex-start"><div><h2 id="h-occ">Occupancy and vacancy</h2><p class="sub" style="margin:4px 0 0">Next 90 days, from Stargate bookings · cost = free days × monthly price</p></div><button type="button" class="linkbtn" data-go="properties">Open Properties</button></div>
+    <div class="occgrid">
+      <div class="occfig">
+        <div class="ring" style="--p:${o.pct};--rc:${o.pct >= 80 ? "var(--live)" : o.pct >= 50 ? "var(--amber)" : "var(--bad)"}" role="img" aria-label="Occupancy ${o.pct}%"><span>${o.pct}%</span></div>
+        <dl><div><dt>Units let today</dt><dd>${o.occ} / ${o.units}</dd></div><div><dt>Free unit-days · 90 d</dt><dd>${o.freeDays}</dd></div><div><dt>Rent at risk · 90 d</dt><dd class="bad">${eur0(o.cost)}</dd></div></dl>
+        <p class="minor">Price known for ${o.priced} of ${o.withData} properties${o.priced < o.withData ? ": the rest count as 0 €" : ""}.</p>
+      </div>
+      <div><p class="l" style="margin:0 0 10px">Where the money is lost</p>
+        ${empty.length ? `<ul class="vbars">${empty.map(r => `<li><span class="vn" title="${esc(r.p.Property_Name || r.p.Name)}">${esc(r.p.Property_Name || r.p.Name)}<span class="minor">${esc(nameOf(r.p.Landlord))}${r.v.units > 1 ? " · " + r.v.units + " units" : ""}</span></span><span class="vb"><i style="width:${Math.round(r.v.freeDays / maxD * 100)}%"></i></span><span class="vd">${r.v.freeDays} d</span><span class="vc">${r.v.cost ? eur0(r.v.cost) : '<span class="minor">no price</span>'}</span></li>`).join("")}</ul>` : `<p class="empty">Every unit is let for the next 90 days.</p>`}
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ===== v0.7: Bookings, CRM tasks, key gate, Health ===== */
 const dealAgeH = x => x.Created_Time ? Math.max(0, Math.round((Date.now() - new Date(x.Created_Time).getTime()) / 3600000)) : null;
 const isTestDeal = x => /test/i.test(nameOf(x.Account_Name));
@@ -1656,9 +1761,9 @@ if (typeof ZOHO === "undefined") {
         if (q.includes("from Installments") && q.includes("Booking in")) return { data: DUE, info:{ more_records:false } };
         if (q.includes("from Accounts")) return { data: [{ id:"L1", Account_Name:"TEST 2 – Rental Management", Phone:"[PHONE]", CIF:"" }, { id:"L2", Account_Name:"[LANDLORD]", Phone:"[PHONE]", CIF:"B00000000", RM_Folder_Map:JSON.stringify({ statements:"demo-folder" }), Last_Statement_Date: iso(monthStart(-1)) }], info:{ more_records:false } };
         if (q.includes("from RM_Properties where id is not null")) return { data: [
-          { id:"p1", Name:"RMP-1", Property_Name:"[ADDRESS] · Berlin", Rentable_Unit_IDs:"982547", Landlord:{id:"a1"}, "Landlord.Account_Name":"[LANDLORD]", SG_Next_Available:"2027-05-01", SG_Availability_Updated:new Date().toISOString(), SG_Availability:"=== Unidad 982547 ===\nProxima reservable: 2027-05-01 (minStay 30 dias)\nOcupado:\n  - 2026-09-01 -> 2026-11-07\n  - 2026-11-08 -> 2026-12-07\n  - 2026-12-20 -> 2027-01-31\n  - 2027-02-01 -> 2027-05-01\nLibre:\n  - 2026-12-08 -> 2026-12-19 (12 dias, NO reservable)\n  - 2027-05-01 -> (reservable)\n\nFuente: reservas Spotahome (bc-bookings). No incluye bloqueos manuales de Stargate." },
-          { id:"p2", Name:"RMP-2", Property_Name:"[ADDRESS] · Madrid", Rentable_Unit_IDs:"[RU]", Landlord:{id:"a2"}, "Landlord.Account_Name":"[LANDLORD 2]", SG_Next_Available:"2026-11-20", SG_Availability_Updated:new Date().toISOString(), SG_Availability:"=== Unidad [RU] ===\nProxima reservable: 2026-11-20 (minStay 30 dias)" },
-          { id:"p3", Name:"RMP-3", Property_Name:"[ADDRESS] · Valencia", Rentable_Unit_IDs:null, Landlord:{id:"a3"}, "Landlord.Account_Name":"[LANDLORD 3]" } ], info:{ more_records:false } };
+          { id:"p1", Listing:{id:"lst1"}, "Listing.Listing_Published":true, "Listing.Current_SAH_Price":1450, Name:"RMP-1", Property_Name:"[ADDRESS] · Berlin", Rentable_Unit_IDs:"982547", Landlord:{id:"a1"}, "Landlord.Account_Name":"[LANDLORD]", SG_Next_Available:"2027-05-01", SG_Availability_Updated:new Date().toISOString(), SG_Availability:"=== Unidad 982547 ===\nProxima reservable: 2027-05-01 (minStay 30 dias)\nOcupado:\n  - 2026-09-01 -> 2026-11-07\n  - 2026-11-08 -> 2026-12-07\n  - 2026-12-20 -> 2027-01-31\n  - 2027-02-01 -> 2027-05-01\nLibre:\n  - 2026-12-08 -> 2026-12-19 (12 dias, NO reservable)\n  - 2027-05-01 -> (reservable)\n\nFuente: reservas Spotahome (bc-bookings). No incluye bloqueos manuales de Stargate." },
+          { id:"p2", Listing:{id:"lst2"}, "Listing.Listing_Published":true, "Listing.Current_SAH_Price":1950, Name:"RMP-2", Property_Name:"[ADDRESS] · Madrid", Rentable_Unit_IDs:"[RU]", Landlord:{id:"a2"}, "Landlord.Account_Name":"[LANDLORD 2]", SG_Next_Available:"2026-11-20", SG_Availability_Updated:new Date().toISOString(), SG_Availability:"=== Unidad [RU] ===\nProxima reservable: 2026-11-20 (minStay 30 dias)" },
+          { id:"p3", Listing:{id:"lst3"}, "Listing.Listing_Published":true, Name:"RMP-3", Property_Name:"[ADDRESS] · Valencia", Rentable_Unit_IDs:null, Landlord:{id:"a3"}, "Landlord.Account_Name":"[LANDLORD 3]" } ], info:{ more_records:false } };
         return { data: q.includes("from RM_Tenancies") ? T : q.includes("from RM_Fee_Lines") ? F : q.includes("from Installments") ? I : [], info:{ more_records:false } }; },
       getRecord: async o => ({ data: [ o.Entity === "RM_Properties" ? { id:"p1", Name:"RMP-1", Property_Name:"[ADDRESS] · Madrid", Preferences_Submitted_On:"2026-10-29T10:00:00+01:00", Key_Handover:"Key box at the door, code sent the day before", Check_in_Hours:"Mon–Sat 10:00–20:00", Contact_Preference:"WhatsApp", Emergency_Contact_Name:"[NAME]", Emergency_Contact_Phone:"[PHONE]", Insurance_24h_Phone:"[PHONE]", Insurer_and_Policy:"[INSURER] · [POLICY]", Repairs_By:"Spotahome partners", Repairs_Authorisation:"Up to the limit without asking", Repair_Limit:150, Monthly_Repair_Limit:300, Pets:"Small pets on request", Smoking:"No", Guests:"Short visits", Max_Occupants:2, Max_Stay_Months:12, Registration_Allowed:"Yes", Utilities_Provision:80, Internet:"Fibre included", Contract_Choice:"Spotahome contract", Property_Use:"Temporary housing", House_Rules:"Quiet hours from 22:00." } : o.Entity === "Deals" ? { Address:"[ADDRESS] · Madrid", Plan_Type:"Select", Vetting_Status:"Accepted" } : { Phone:"[PHONE]", Email:"[EMAIL]", CIF:"[VAT]" } ] }),
       updateRecord: async () => ({ data: [{ code:"SUCCESS" }] })
