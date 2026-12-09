@@ -3,7 +3,7 @@
 Rental Management PMS shown as a Web Tab inside Zoho CRM (tab **RM PMS**). It reads and
 writes Zoho CRM data with the permissions of the user who opens it. No keys or servers.
 
-Current version: **v0.9.0**
+Current version: **v0.9.1**
 
 ## Structure
 
@@ -63,10 +63,13 @@ Current version: **v0.9.0**
 
 1. Copy the new widget.html into app/ and check it is the right one.
 2. Commit and push to main.
-3. Tag the version (git tag v0.9.0, then git push --tags). GitHub Actions packs the widget and attaches the zip to the release.
+3. Tag the version (git tag v0.9.1, then git push --tags). GitHub Actions packs the widget and attaches the zip to the release.
 4. Zoho CRM: Setup > Developer Hub > Widgets > RM PMS > Edit > upload the new zip > Save, then Ctrl + F5.
 
 ## Changelog
+
+### v0.9.1 · 9 Dec 2026
+- Tenancies are titled "Tenant · Property" everywhere (Today, stages, agenda, tables, tenancy page, Health, tasks); the record code and booking reference go underneath in grey. Search also finds tenant and property. Zoho record names are unchanged.
 
 ### v0.9.0 · 9 Dec 2026
 - Today reorganised: key figures, then Today list (wide) with CRM tasks beside it, then tenancies by stage, then occupancy and the next 30 days. The month at a glance stays in Finance (Collections).
