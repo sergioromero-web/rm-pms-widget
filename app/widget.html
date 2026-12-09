@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RM PMS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
 <style>
 :root{
@@ -474,6 +474,21 @@ ul.vbars li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 48p
 .pstats > button:last-of-type{border-radius:0}
 .pnext .vac{color:#b54708;font-size:12px;font-weight:600;margin:0 0 4px !important}
 @media (max-width:900px){.occgrid{grid-template-columns:1fr} ul.vbars li{grid-template-columns:1fr 60px 70px} .vb{display:none}}
+/* ===== v0.9: Inter, aligned figures, brand line, Today layout ===== */
+body,button,select,input{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif !important;font-feature-settings:"cv11" 1}
+.kpi .v,.pstats .v,.occfig dd,.ring span,td.r,.mrow .v,.due,.vd,.vc,.agenda .date b,.stab b,.seg b,.tcount{font-variant-numeric:tabular-nums}
+body{letter-spacing:-.005em}
+h1{font-weight:600;letter-spacing:-.02em} h2{font-weight:600;letter-spacing:-.01em}
+.kpi .v,.pstats .v,.occfig dd,.ring span{letter-spacing:-.02em;font-weight:600}
+header{border-top:3px solid var(--brand)}
+.tabs button{height:57px}
+.lead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.lead .seg{flex-wrap:wrap} .lead .seg button{padding:5px 8px}
+.lead ul.tasks li{flex-wrap:wrap;row-gap:4px} .lead ul.tasks .tsub{flex-basis:100%}
+.two .occgrid{grid-template-columns:1fr;gap:20px}
+ul.todo li .t{line-height:1.45}
+td.r,th.r,.vc,.vd{font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.lead{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -526,9 +541,9 @@ let S = { stmt:null, stmtBusy:false, overdue:{}, allInst:[], accounts:{}, me:nul
 /* ===== Helpers ===== */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const eur = v => (v === null || v === undefined || v === "") ? "—" : new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(Number(v));
+const eur = v => (v === null || v === undefined || v === "") ? "—" : new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"}).format(Number(v));
 const d = v => v ? new Date(v + (String(v).length === 10 ? "T00:00:00" : "")) : null;
-const fmt = v => { const x = d(v); return x ? x.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "—"; };
+const fmt = v => { const x = d(v); if (!x) return "—"; const o = {day:"numeric",month:"short"}; if (x.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return x.toLocaleDateString("en-GB",o); };
 const today = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
 const days = v => { const x = d(v); return x ? Math.round((x - today()) / 86400000) : null; };
 const iso = x => x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0");
@@ -766,7 +781,7 @@ function agendaEvents(){
 }
 
 function issueOf(t){
-  if (overdueOf(t)) return "Overdue rent " + eur(overdueOf(t).amount);
+  if (overdueOf(t)) return "Overdue rent " + eur0(overdueOf(t).amount);
   if (t.Booking && t.Vetting_Status === "Declined") return "Vetting declined";
   if (["Contract signed","Ready for move-in"].includes(t.Stage) && !gateOk(t)) { const x = days(t.Move_in_Date); if (x !== null && x <= 7) return "Keys not ready, move-in in " + Math.max(0, x) + " d"; return "Key gate incomplete"; }
   if (["Active","Ending"].includes(t.Stage) && days(t.Planned_Move_out_Date) !== null && days(t.Planned_Move_out_Date) < 0) return "Move-out date passed";
@@ -844,28 +859,15 @@ function renderOverview(){
   $("#view").innerHTML = `
   ${topBar(today, syncLine())}
   ${staleBanner()}
-  ${stagePanel(ten)}
   <section class="kpis k5" aria-label="Key figures">
     ${(() => { const o = occStats(); return `<button type="button" class="kpi click${o.units ? (o.pct < 50 ? " alert" : o.pct < 80 ? " soon" : "") : " quiet"}" data-go="properties">${ico("home")}<p class="l">Occupancy today</p><p class="v">${o.units ? o.pct + "%" : "—"}</p><p class="n">${o.occ} of ${o.units} units let · ${o.free} free now</p></button>`; })()}
     <button type="button" class="kpi click${dueNow ? " alert" : " quiet"}" data-filter="all">${ico("check")}<p class="l">To do today</p><p class="v">${dueNow}</p><p class="n" ${dueNow ? 'style="color:var(--bad)"' : ""}>${dueNow ? "due or overdue" : "nothing due"} · ${all.length} open</p></button>
     <button type="button" class="kpi click${blocked ? " alert" : moveIns.length ? " soon" : " quiet"}" data-filter="keys">${ico("key")}<p class="l">Move-ins · 14 days</p><p class="v">${moveIns.length}</p><p class="n" ${blocked ? 'style="color:var(--bad)"' : ""}>${blocked ? blocked + " not ready for the keys" : "all ready for the keys"}</p></button>
-    <button type="button" class="kpi click${arrears.length ? " alert" : " quiet"}" data-filter="payments">${ico("euro")}<p class="l">Overdue rent</p><p class="v">${eur(sum(arrears, t => overdueOf(t).amount))}</p><p class="n" ${arrears.length ? 'style="color:var(--bad)"' : ""}>${arrears.length} tenancy(ies)</p></button>
+    <button type="button" class="kpi click${arrears.length ? " alert" : " quiet"}" data-filter="payments">${ico("euro")}<p class="l">Overdue rent</p><p class="v">${eur0(sum(arrears, t => overdueOf(t).amount))}</p><p class="n" ${arrears.length ? 'style="color:var(--bad)"' : ""}>${arrears.length} tenancy(ies)</p></button>
     ${(() => { const act = dealsToAct(); return `<button type="button" class="kpi click${act.length ? " alert" : " quiet"}" data-go="bookings">${ico("inbox")}<p class="l">Bookings to act on</p><p class="v">${act.length}</p><p class="n" ${act.length ? 'style="color:var(--bad)"' : ""}>${act.length ? "landlord answer or payment pending" : "no requests waiting"}</p></button>`; })()}
   </section>
 
-  ${occPanel()}
-
-  ${tasksPanel()}
-
-  <section class="panel strip" aria-labelledby="h-month"><div class="top" style="align-items:center"><h2 id="h-month">${esc(monthName)} at a glance</h2><button type="button" class="linkbtn" data-go="finance">Open Finance</button></div>
-    <div class="mrow">
-      <div><p class="l">Rent collected from tenants</p><p class="v">${eur(mm.rentGot)} <span class="minor">of ${eur(mm.rentExp)}</span></p>${bar(mm.rentGot, mm.rentExp)}</div>
-      <div><p class="l">Paid out to landlords</p><p class="v">${eur(mm.outPaid)} <span class="minor">of ${eur(mm.outDue)}</span></p>${bar(mm.outPaid, mm.outDue)}</div>
-      <div><p class="l">Our monthly fee deducted</p><p class="v">${eur(mm.feeGot)} <span class="minor">of ${eur(mm.feePlan)}</span></p>${bar(mm.feeGot, mm.feePlan)}</div>
-    </div>
-  </section>
-
-  <div class="two">
+  <div class="lead">
     <section class="panel" aria-labelledby="h-today"><div class="top" style="align-items:flex-start"><div><h2 id="h-today">Today</h2><p class="sub">What needs someone, by deadline</p></div>${S.me ? `<label class="mine"><input type="checkbox" data-mine ${S.filt.scope === "mine" ? "checked" : ""}> Only mine</label>` : ""}</div>
       <div class="filters" role="group" aria-label="Filter">
         ${["all","keys","payments","stay","extensions","deposits","data","finance"].filter(c => c === "all" || counts[c] || S.filt.type === c).map(c => `<button type="button" class="fchip" data-ftype="${c}" aria-pressed="${S.filt.type === c}">${c === "all" ? "All" : CAT[c]}${c === "all" ? ` · ${all.length}` : (counts[c] ? ` · ${counts[c]}` : "")}</button>`).join("")}
@@ -873,6 +875,13 @@ function renderOverview(){
       </div>
       ${items.length ? `<ul class="todo">${items.slice(0,12).map(i => { const dl = dueLabel(i.due), lvl = i.due === null ? 2 : (i.due <= 2 ? 0 : (i.due <= 7 ? 1 : 2)); const body = `<b>${esc(i.t ? i.t.Name : "Finance")}</b> · ${esc(i.text)}`; return `<li class="l${lvl}"><span class="catg c-${i.cat}">${ico(CATICO[i.cat])}${esc(CAT[i.cat])}</span>${i.sub ? `<details><summary>${body}</summary><ul class="sublist">${i.sub.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : `<span class="t">${body}</span>`}<span class="due ${dl.cls}">${esc(dl.txt)}</span>${i.t ? `<button class="linkbtn" type="button" data-open="${i.t.id}">Open</button>` : `<button class="linkbtn" type="button" data-go="finance">Open</button>`}</li>`; }).join("")}</ul>${items.length > 12 ? `<p class="minor" style="margin:10px 0 0">+ ${items.length - 12} more</p>` : ""}` : `<p class="empty">Nothing pending${S.filt.type !== "all" || S.filt.scope !== "all" ? " for this filter" : " today"}.</p>`}
     </section>
+    ${tasksPanel()}
+  </div>
+
+  ${stagePanel(ten)}
+
+  <div class="two">
+    ${occPanel()}
     <section class="panel" aria-labelledby="h-ag"><h2 id="h-ag">Next 30 days</h2><p class="sub">Move-ins, move-outs, rent due, payouts and Finance dates</p>
       ${Object.keys(evDays).length ? `<ol class="agenda">${Object.keys(evDays).slice(0,10).map(dk => { const x = d(dk); return `<li class="day"><div class="date"><b>${x.getDate()}</b>${esc(x.toLocaleDateString("en-GB",{weekday:"short",month:"short"}))}</div><div class="evs">${evDays[dk].map(e => `<div class="ev"><span class="dot ${e.k}" aria-hidden="true"></span>${e.id ? `<button class="linkbtn" type="button" data-open="${e.id}" style="padding:0;text-align:left;font-weight:500">${esc(e.txt)}</button>` : esc(e.txt)}</div>`).join("")}</div></li>`; }).join("")}</ol>
       <div class="legend"><span style="--c:var(--ok)">Move-in</span><span style="--c:var(--bad)">Move-out</span><span style="--c:#2563eb">Rent due</span><span style="--c:#7c3aed">Payout</span><span style="--c:var(--accent)">Finance</span></div>` : `<p class="empty">Nothing scheduled in the next 30 days.</p>`}
@@ -1490,7 +1499,7 @@ async function changeStage(t, stage, el){
 /* ===== v0.8: occupancy, vacancy cost, phase colours, icons ===== */
 const PHASE = { "Confirmed":"pre","Contract sent":"pre","Contract signed":"pre","Ready for move-in":"pre","Active":"live","Ending":"live","Moved out":"post","Closed":"post","Cancelled":"post" };
 const phaseOf = st => "ph-" + (PHASE[st] || "post");
-const eur0 = v => new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(Number(v || 0));
+const eur0 = v => new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0,useGrouping:"always"}).format(Number(v || 0));
 const ICONS = {
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
   check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
