@@ -317,7 +317,7 @@ ul.todo li,ul.todo li.l0,ul.todo li.l1{box-shadow:none !important;padding:14px 0
 .pnext{text-align:right} .pnext .pd{margin:0;font-size:16px;font-weight:600} .pnext p{margin:2px 0 0;font-size:12px} .pnext .soon{color:var(--brand);font-weight:600}
 .pact{text-align:right;padding-top:2px}
 .ptl{grid-column:1 / -1;margin-top:14px}
-.urow{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;margin-bottom:8px}
+.urow{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:12px;margin-bottom:8px}
 .ulab{font-size:12px;color:var(--ink)}
 .tl{position:relative;height:14px;border-radius:7px;background:#fff;border:1px solid var(--line);overflow:hidden}
 .tl i,.tlleg i{position:absolute;top:0;bottom:0}
@@ -325,10 +325,10 @@ ul.todo li,ul.todo li.l0,ul.todo li.l1{box-shadow:none !important;padding:14px 0
 .bk{background:var(--brand)} .fr{background:#dfe9df} .sh{background:repeating-linear-gradient(135deg,#ececf2 0 4px,#d6d6e0 4px 8px)}
 .tl .nx,.tlleg .nx{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--accent,#fb6e44);transform:translateX(-1px)}
 .tlleg .nx{position:static;display:inline-block;width:2px;height:12px}
-.tlaxis{position:relative;height:18px;margin-left:132px;font-size:11px;color:var(--sub)}
+.tlaxis{position:relative;height:18px;margin-left:182px;font-size:11px;color:var(--sub)}
 .tlaxis span{position:absolute;top:4px;transform:translateX(-50%)} .tlaxis .tday{left:0;transform:none}
 .tlaxis span:not(.tday)::before{content:"";position:absolute;left:50%;top:-6px;height:4px;border-left:1px solid #cfcfda}
-.pfoot{margin:6px 0 0 132px;font-size:11px;color:var(--sub)} .pfoot .stale{color:var(--alert)}
+.pfoot{margin:6px 0 0 182px;font-size:11px;color:var(--sub)} .pfoot .stale{color:var(--alert)}
 @media (max-width:760px){.pstats{grid-template-columns:repeat(2,1fr)}.pstats > button{border-left:0}.pcard{grid-template-columns:1fr auto}.pact{display:none}.urow{grid-template-columns:1fr}.tlaxis,.pfoot{margin-left:0}}
 .dqp{padding:18px 24px}
 .dqsum{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dqsum h2{margin:0}.dqn{display:flex;gap:6px;flex-wrap:wrap}
@@ -492,6 +492,30 @@ td.r,th.r,.vc,.vd{font-variant-numeric:tabular-nums}
 .code{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:1px;letter-spacing:0}
 ul.todo .code{display:inline;margin-left:8px}
 .bcard .code{margin:0 0 2px}
+/* ===== v0.9.2: layout fixes ===== */
+.linkbtn{text-align:left}
+td .linkbtn{display:inline;padding:0;line-height:1.4}
+td{line-height:1.4}
+td a b,td > a{white-space:nowrap}
+.code{white-space:nowrap}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.lcard{display:flex;flex-direction:column;gap:14px;padding:20px}
+.lhead h3{margin:0;font-size:15px;font-weight:600} .lhead .minor{margin:4px 0 0;font-size:12px}
+.onb2{display:flex;flex-direction:column;gap:6px}
+.onbh{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)} .onbh b{color:var(--ink);font-weight:600}
+.onbbar{display:grid;grid-template-columns:repeat(6,1fr);gap:3px} .onbbar i{height:6px;border-radius:2px;background:#eaecf0} .onbbar i.ok{background:var(--live)}
+.onbm{margin:0;font-size:12px;color:var(--warn);min-height:16px;line-height:1.35}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.lgrid > div{padding:10px 0;border-bottom:1px solid var(--line)} .lgrid > div:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)} .lgrid > div:nth-child(even){padding-left:12px}
+.lgrid .l{margin:0;font-size:11px;color:var(--sub)} .lgrid .v{margin:2px 0 0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.lfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.lact{display:inline-flex;gap:12px} .lact .linkbtn{padding:0;font-size:13px}
+ul.onb{display:none}
+th{white-space:nowrap}
+.nw,.tt td{white-space:nowrap}
+.tt td:first-child{min-width:240px}
+.tt .gdot{margin-left:6px}
+.ulab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -534,7 +558,7 @@ const STAGES = ["Confirmed","Contract sent","Contract signed","Ready for move-in
 const GATE_STAGES = ["Ready for move-in","Active"];
 const FINANCE_TYPES = ["First half","Monthly","Monthly (months 1 + 2)","Extension first half"];
 const DEAL_ACT = ["Waiting For Landlord","Payment Request"];
-const DEAL_FIELDS = "Deal_Name, Stage, Reference_Code, Listing_ID1, Rentable_Unit_ID, Property_Type, Account_Name, Move_IN_date, Move_OUT_date, Created_Time, Modified_Time";
+const DEAL_FIELDS = "Deal_Name, Stage, Reference_Code, Listing_ID1, Rentable_Unit_ID, Property_Type, Account_Name, Account_Name.Account_Name, Move_IN_date, Move_OUT_date, Created_Time, Modified_Time";
 const TEN_FIELDS = "Name, Owner, Stage, Source, Contract_Type, Landlord, Landlord.Account_Name, Booking, Booking_Reference, Tenant_Profile, Tenant_Profile.Name, Move_in_Date, Planned_Move_out_Date, Actual_Move_out_Date, Monthly_Rent, Deposit, Contract_Signed, Deposit_Received, First_Rent_Paid, Inventory_Reviewed, Move_in_Instructions_Sent, Meter_Readings_Recorded, Condition_Document_Signed, Deposit_Settled, Key_Gate_Ready, Vetting_Status, Cause_Document_Received, RM_Property, Rent_Collected, Rent_Pending, Unpaid_Installments, Arrears_Alert, Paid_to_Landlord, Next_Payout_Date, Fees_Planned, Fees_Applied, Fees_Invoiced, Payments_Last_Sync, Tenancy_Folder_Link, Upfront_Fee, Monthly_Fee, Rentable_Unit_ID, Listing_ID, Landlord_Platform_ID";
 const FEE_FIELDS = "Name, Tenancy, Tenancy.Name, Landlord, Landlord.Account_Name, Service_Month, Fee_Type, Base_Amount, Fee_Amount, VAT, Total, Status, Check_Result, Deducted_Amount, Payin_Amount, Payout_Amount, Sent_to_Finance_On, Invoice_Number, Fee_Charged_Payments, Fee_Refunded_Payments, Payments_Checked_On";
 
@@ -546,6 +570,7 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur = v => (v === null || v === undefined || v === "") ? "—" : new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"}).format(Number(v));
 const d = v => v ? new Date(v + (String(v).length === 10 ? "T00:00:00" : "")) : null;
+const fmtRange = (a, b) => { const x = d(a), y = d(b); if (!x || !y) return fmt(a) + " → " + fmt(b); const o = {day:"numeric",month:"short"}; const sy = x.getFullYear() === y.getFullYear(); return x.toLocaleDateString("en-GB", sy ? o : {...o, year:"numeric"}) + " → " + y.toLocaleDateString("en-GB", y.getFullYear() === new Date().getFullYear() ? o : {...o, year:"numeric"}); };
 const fmt = v => { const x = d(v); if (!x) return "—"; const o = {day:"numeric",month:"short"}; if (x.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return x.toLocaleDateString("en-GB",o); };
 const today = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
 const days = v => { const x = d(v); return x ? Math.round((x - today()) / 86400000) : null; };
@@ -630,6 +655,7 @@ async function load(){
     S.rmLandlords = rmAccs.map(a => ({ id: a.id, name: a.Account_Name || "" }));
     // Rental Management booking requests (Deals) and the open RM tasks created by rm_daily_stages_and_tasks
     try { S.deals = await coqlAll("select " + DEAL_FIELDS + " from Deals where Plan_Type = 'RentalManagement' order by Created_Time desc"); } catch(e) { S.deals = []; }
+    S.deals.forEach(x => { if (x.Account_Name && !x.Account_Name.name) x.Account_Name.name = x["Account_Name.Account_Name"] || (accs[x.Account_Name.id] && accs[x.Account_Name.id].Account_Name) || ""; });
     try { S.rmTasks = await coqlAll("select Subject, Due_Date, Status, Priority, What_Id, Owner from Tasks where (Subject like 'RM - %' and Status != 'Completed') order by Due_Date asc"); } catch(e) { S.rmTasks = []; }
     for (const lid of [...lIds]) { if (accs[lid]) lIds.splice(lIds.indexOf(lid), 1); }
     for (let i = 0; i < lIds.length; i += 40) {
@@ -976,18 +1002,24 @@ function renderLandlords(){
     const prefOk = lp.filter(p => p.Preferences_Submitted_On).length, invOk = lp.filter(p => p.Inventory_Received_On).length;
     const fl = a.RM_Folder_Link;
     const invLink = lp.filter(p => p.Inventory_Upload_Link).length;
-    const chk = (ok, label, title) => `<li class="${ok ? "ok" : "no"}" title="${esc(title)}"><span aria-hidden="true">${ok ? "✓" : "•"}</span>${esc(label)}</li>`;
-    const onb = `<ul class="onb" aria-label="Onboarding checklist">
-      ${chk(lp.length > 0, lp.length ? lp.length + " listing" + (lp.length === 1 ? "" : "s") + " live" : "No live listings", "RM properties linked to this landlord with the listing published")}
-      ${chk(!!a.CIF, a.CIF ? "VAT number" : "VAT number missing", "Needed by Finance to invoice the fee")}
-      ${chk(lp.length > 0 && prefOk === lp.length, "Preferences " + prefOk + "/" + lp.length, "Property preferences form sent back")}
-      ${chk(lp.length > 0 && invLink === lp.length, "Inventory link " + invLink + "/" + lp.length, "Upload link for the inventory created on the RM property")}
-      ${chk(lp.length > 0 && invOk === lp.length, "Inventory " + invOk + "/" + lp.length, "Inventory received from the landlord")}
-      ${chk(!!fl, fl ? "Drive folder" : "No folder yet", "Landlord folder in Drive")}
-    </ul>${fl ? `<a class="linkbtn" href="${esc(fl)}" target="_blank" rel="noopener" style="padding:0;font-size:13px">Open folder</a>` : ""}`;
-    return `<article class="lcard"><div><h3>${esc(g.name)}</h3><p class="minor" style="margin:4px 0 0">${a.Phone ? `<a href="tel:${esc(a.Phone)}">${esc(a.Phone)}</a>` : "No phone"} · ${a.CIF ? "VAT " + esc(a.CIF) : `<span style="color:var(--bad)">No VAT number</span>`}</p>${onb}</div>
-      <div class="lgrid"><div><p class="l" style="margin:0">Active tenancies</p><p class="v" style="margin:2px 0 0">${act.length} <span class="minor">of ${g.list.length}</span></p></div><div><p class="l" style="margin:0">Monthly rent</p><p class="v" style="margin:2px 0 0">${eur(sum(act, t => t.Monthly_Rent))}</p></div><div><p class="l" style="margin:0">Next payout</p><p class="v" style="margin:2px 0 0">${fmt(nextPay)}</p></div><div><p class="l" style="margin:0">Fee next month</p><p class="v" style="margin:2px 0 0">${eur(feeNext)}</p></div></div>
-      <div class="actions" style="justify-content:space-between"><span class="pill ${pending ? "p-week" : "p-ok"}">${pending ? pending + " pending action(s)" : "All clear"}</span><span><button class="linkbtn" type="button" data-landlord="${esc(g.name)}">See tenancies</button> <a class="linkbtn" href="${recUrl("Accounts",g.id)}" target="_blank" rel="noopener">Open in CRM</a></span></div>
+    const steps = [
+      { ok: lp.length > 0, miss: "no live listing" },
+      { ok: !!a.CIF, miss: "VAT number" },
+      { ok: lp.length > 0 && prefOk === lp.length, miss: "preferences " + prefOk + "/" + lp.length },
+      { ok: lp.length > 0 && invLink === lp.length, miss: "inventory link " + invLink + "/" + lp.length },
+      { ok: lp.length > 0 && invOk === lp.length, miss: "inventory " + invOk + "/" + lp.length },
+      { ok: !!fl, miss: "Drive folder" }
+    ];
+    const done = steps.filter(x => x.ok).length, missing = steps.filter((x, k) => !x.ok && (lp.length || ![2,3,4].includes(k))).map(x => x.miss);
+    const dash = v => Number(v) ? eur0(v) : "—";
+    const onb = `<div class="onb2"><div class="onbh"><span>Onboarding</span><b>${done}/${steps.length}</b></div>
+      <div class="onbbar">${steps.map(x => `<i class="${x.ok ? "ok" : ""}"></i>`).join("")}</div>
+      <p class="onbm">${missing.length ? "Missing: " + esc(missing.join(" · ")) : "Complete"}</p></div>`;
+    const state = pending ? `<span class="pill p-week">${pending} pending action${pending > 1 ? "s" : ""}</span>` : missing.length ? `<span class="pill p-fin">Onboarding in progress</span>` : `<span class="pill p-ok">All clear</span>`;
+    return `<article class="lcard"><div class="lhead"><h3>${esc(g.name)}</h3><p class="minor">${a.Phone ? `<a href="tel:${esc(a.Phone)}">${esc(a.Phone)}</a>` : "No phone"}${lp.length ? " · " + lp.length + " listing" + (lp.length === 1 ? "" : "s") : ""}${a.CIF ? " · VAT " + esc(a.CIF) : ""}</p></div>
+      ${onb}
+      <div class="lgrid"><div><p class="l">Active tenancies</p><p class="v">${act.length}<span class="minor"> of ${g.list.length}</span></p></div><div><p class="l">Monthly rent</p><p class="v">${dash(sum(act, t => t.Monthly_Rent))}</p></div><div><p class="l">Next payout</p><p class="v">${nextPay ? fmt(nextPay) : "—"}</p></div><div><p class="l">Fee next month</p><p class="v">${dash(feeNext)}</p></div></div>
+      <div class="lfoot">${state}<span class="lact"><button class="linkbtn" type="button" data-landlord="${esc(g.name)}">Tenancies</button>${fl ? `<a class="linkbtn" href="${esc(fl)}" target="_blank" rel="noopener">Folder</a>` : ""}<a class="linkbtn" href="${recUrl("Accounts",g.id)}" target="_blank" rel="noopener">CRM</a></span></div>
     </article>`; }).join("")}</div>` : `<section class="panel"><p class="empty">No Rental Management landlords yet.</p></section>`}`;
   bindAll();
 }
@@ -1016,8 +1048,8 @@ function pipeline(ten){
 function renderTenancies(){
   const ten = visibleTenancies();
   $("#view").innerHTML = `${topBar("Tenancies", ten.length + " tenancy(ies) · " + syncLine())}
-  <section class="panel"><div class="tblwrap"><table><thead><tr><th>Tenancy</th><th>Landlord</th><th>Booking</th><th>Stage</th><th>Move-in</th><th>Move-out</th><th class="r">Rent</th><th>Vetting</th><th>Key gate</th><th class="r">Overdue rent</th><th class="r">Fees (whole stay)</th></tr></thead><tbody>
-  ${ten.map(t => { const gp = gapsOf(t), w = gp.length ? Math.min(...gp.map(x => x.lvl)) : 0; return `<tr><td style="white-space:nowrap"><button class="linkbtn" type="button" data-open="${t.id}" style="padding:0">${esc(titleOf(t))}</button><span class="code">${esc(codeOf(t))}</span>${gp.length ? `<span class="gdot g${w}" title="${esc(gp.length + " data gap(s): " + gp.map(x => x.txt).join(" · "))}" aria-label="${gp.length} data gaps"></span>` : ""}</td><td>${esc(nameOf(t.Landlord))}</td><td>${esc(t.Booking_Reference || "—")}</td><td><span class="ph ${phaseOf(t.Stage)}">${esc(t.Stage)}</span></td><td>${fmt(t.Move_in_Date)}</td><td>${fmt(t.Planned_Move_out_Date)}</td><td class="r">${eur(t.Monthly_Rent)}</td><td>${!t.Booking ? '<span class="minor">n/a</span>' : `<span class="pill ${t.Vetting_Status === "Accepted" ? "p-ok" : t.Vetting_Status === "Declined" ? "p-bad" : "p-fin"}">${esc(t.Vetting_Status || "Pending")}</span>`}</td><td>${gateBar(t)}</td><td class="r" style="color:${overdueOf(t) ? "var(--bad)" : "inherit"}">${overdueOf(t) ? eur(overdueOf(t).amount) : "—"}</td><td class="r">${eur(sum(S.fees.filter(f => f.Tenancy && f.Tenancy.id === t.id && f.Status !== "Cancelled"), f => f.Fee_Amount))}</td></tr>`; }).join("") || `<tr><td colspan="11" class="empty">No tenancies match.</td></tr>`}
+  <section class="panel"><div class="tblwrap"><table class="tt"><thead><tr><th>Tenancy</th><th>Landlord</th><th>Stage</th><th>Move-in</th><th>Move-out</th><th class="r">Rent</th><th>Vetting</th><th>Key gate</th><th class="r">Overdue rent</th><th class="r">Fees</th></tr></thead><tbody>
+  ${ten.map(t => { const gp = gapsOf(t), w = gp.length ? Math.min(...gp.map(x => x.lvl)) : 0; return `<tr><td style="white-space:nowrap"><button class="linkbtn" type="button" data-open="${t.id}" style="padding:0">${esc(titleOf(t))}</button>${gp.length ? `<span class="gdot g${w}" title="${esc(gp.length + " data gap(s): " + gp.map(x => x.txt).join(" · "))}" aria-label="${gp.length} data gaps"></span>` : ""}<span class="code">${esc(codeOf(t))}</span></td><td>${esc(nameOf(t.Landlord))}</td><td><span class="ph ${phaseOf(t.Stage)}">${esc(t.Stage)}</span></td><td>${fmt(t.Move_in_Date)}</td><td>${fmt(t.Planned_Move_out_Date)}</td><td class="r">${eur(t.Monthly_Rent)}</td><td>${!t.Booking ? '<span class="minor">n/a</span>' : `<span class="pill ${t.Vetting_Status === "Accepted" ? "p-ok" : t.Vetting_Status === "Declined" ? "p-bad" : "p-fin"}">${esc(t.Vetting_Status || "Pending")}</span>`}</td><td>${gateBar(t)}</td><td class="r" style="color:${overdueOf(t) ? "var(--bad)" : "inherit"}">${overdueOf(t) ? eur(overdueOf(t).amount) : "—"}</td><td class="r">${eur(sum(S.fees.filter(f => f.Tenancy && f.Tenancy.id === t.id && f.Status !== "Cancelled"), f => f.Fee_Amount))}</td></tr>`; }).join("") || `<tr><td colspan="11" class="empty">No tenancies match.</td></tr>`}
   </tbody></table></div></section>
   <div class="two">
     <section class="panel" aria-labelledby="h-vac"><h2 id="h-vac">Upcoming vacancies</h2><p class="sub">Tenancies ending in the next 60 days</p>${vacancies(ten)}</section>
@@ -1137,6 +1169,8 @@ function parseAvail(txt){
     if ((m = line.match(/(?:Proxima reservable|Next bookable): *(\d{4}-\d{2}-\d{2})(?:.*?minStay *(\d+))?/i))) { u.next = m[1]; u.min = m[2] ? Number(m[2]) : null; return; }
     if (/^ *(Ocupado|Booked)/i.test(line)) { sec = "occ"; return; }
     if (/^ *(Libre|Free)/i.test(line)) { sec = "free"; return; }
+    if (sec === "free" && /NO reservable|not bookable/i.test(line) && !/\d{4}-\d{2}-\d{2}/.test(line)) { if (u.free.length) u.free[u.free.length - 1].ok = false; return; }
+    if ((m = line.match(/(?:desde|from) *(\d{4}-\d{2}-\d{2})/i)) && sec === "free") { u.free.push({ a:m[1], b:null, ok:true }); return; }
     if ((m = line.match(/(\d{4}-\d{2}-\d{2}) *(?:->|→) *(\d{4}-\d{2}-\d{2})?(.*)/))) {
       if (sec === "occ") u.occ.push({ a:m[1], b:m[2] || null });
       else if (sec === "free") u.free.push({ a:m[1], b:m[2] || null, ok: !/NO reservable|not bookable/i.test(m[3] || "") });
@@ -1501,7 +1535,13 @@ async function changeStage(t, stage, el){
 
 /* ===== People-first labels: "Tenant · Property" as title, codes as secondary text ===== */
 function propOf(t){ return (S.props || []).find(x => (t.RM_Property && x.id === t.RM_Property.id) || (t.Listing_ID && String(x.Listing_ID) === String(t.Listing_ID))) || null; }
-function propShort(p){ if (!p) return ""; const n = String(p.Property_Name || "").split(/\s+·\s+|\s+-\s+/)[0].trim(); return n || p.Name || ""; }
+function propShort(p){
+  if (!p) return "";
+  const full = String(p.Property_Name || "").split(/\s+·\s+/)[0].trim();
+  const m1 = full.match(/^(.+?,\s*\d{1,4}[A-Za-z]?)(?=\D|$)/), m2 = full.match(/^(.+?\s\d{1,4}[A-Za-z]?)(?=\D|$)/);
+  const n = m1 ? m1[1] : (m2 && !/\d{5}/.test(m2[1]) ? m2[1] : full.split(",")[0]);
+  return n.trim() || p.Name || "";
+}
 function tenantOf(t){ return nameOf(t.Tenant_Profile) || ""; }
 function titleOf(t){
   if (!t) return "";
@@ -1576,7 +1616,7 @@ function occPanel(){
         <p class="minor">Price known for ${o.priced} of ${o.withData} properties${o.priced < o.withData ? ": the rest count as 0 €" : ""}.</p>
       </div>
       <div><p class="l" style="margin:0 0 10px">Where the money is lost</p>
-        ${empty.length ? `<ul class="vbars">${empty.map(r => `<li><span class="vn" title="${esc(r.p.Property_Name || r.p.Name)}">${esc(r.p.Property_Name || r.p.Name)}<span class="minor">${esc(nameOf(r.p.Landlord))}${r.v.units > 1 ? " · " + r.v.units + " units" : ""}</span></span><span class="vb"><i style="width:${Math.round(r.v.freeDays / maxD * 100)}%"></i></span><span class="vd">${r.v.freeDays} d</span><span class="vc">${r.v.cost ? eur0(r.v.cost) : '<span class="minor">no price</span>'}</span></li>`).join("")}</ul>` : `<p class="empty">Every unit is let for the next 90 days.</p>`}
+        ${empty.length ? `<ul class="vbars">${empty.map(r => `<li><span class="vn" title="${esc(r.p.Property_Name || r.p.Name)}">${esc(propShort(r.p))}<span class="minor">${esc(nameOf(r.p.Landlord))}${r.v.units > 1 ? " · " + r.v.units + " units" : ""}</span></span><span class="vb"><i style="width:${Math.round(r.v.freeDays / maxD * 100)}%"></i></span><span class="vd">${r.v.freeDays} d</span><span class="vc">${r.v.cost ? eur0(r.v.cost) : '<span class="minor">no price</span>'}</span></li>`).join("")}</ul>` : `<p class="empty">Every unit is let for the next 90 days.</p>`}
       </div>
     </div>
   </section>`;
@@ -1647,10 +1687,10 @@ function renderBookings(){
   const tenRefs = new Set(S.tenancies.map(t => t.Booking_Reference).filter(Boolean));
   const noTen = won.filter(x => !tenRefs.has(x.Reference_Code));
   const lost = all.filter(x => !DEAL_ACT.includes(x.Stage) && x.Stage !== "Booking" && days(String(x.Modified_Time || "").slice(0,10)) !== null && days(String(x.Modified_Time).slice(0,10)) >= -30);
-  const stay = x => `${fmt(x.Move_IN_date)} → ${fmt(x.Move_OUT_date)}`;
+  const stay = x => `<span class="nw">${fmtRange(x.Move_IN_date, x.Move_OUT_date)}</span>`;
   const months = x => { const a = d(x.Move_IN_date), b = d(x.Move_OUT_date); return a && b ? Math.max(1, Math.round((b - a) / (30.44 * 86400000))) + " mo" : ""; };
   const unit = x => x.Listing_ID1 ? `<a href="https://sg.spotahome.net/f/properties/${esc(x.Listing_ID1)}" target="_blank" rel="noopener">${esc(x.Listing_ID1)}</a>` : "—";
-  const row = (x, extra) => `<tr><td><a href="${recUrl("Potentials", x.id)}" target="_blank" rel="noopener"><b>${esc(x.Reference_Code || x.Deal_Name)}</b></a></td><td>${esc(nameOf(x.Account_Name))}</td><td>${unit(x)} <span class="minor">${esc(x.Property_Type || "")}</span></td><td>${stay(x)} <span class="minor">${months(x)}</span></td><td>${extra}</td></tr>`;
+  const row = (x, extra) => `<tr><td><a href="${recUrl("Potentials", x.id)}" target="_blank" rel="noopener"><b>${esc(x.Reference_Code || x.Deal_Name)}</b></a></td><td>${esc(nameOf(x.Account_Name))}</td><td class="nw">${unit(x)}<span class="code">${esc(x.Property_Type || "")}</span></td><td>${stay(x)}<span class="code">${months(x)}</span></td><td>${extra}</td></tr>`;
   const ageCell = x => { const h = dealAgeH(x); const late = h !== null && h >= 24; return `<span class="pill ${x.Stage === "Waiting For Landlord" ? "p-week" : "p-plan"}">${esc(x.Stage)}</span> <span class="${late ? "late" : "minor"}">${h === null ? "" : h < 48 ? h + " h waiting" : Math.round(h / 24) + " d waiting"}</span>`; };
   const head = `<thead><tr><th>Booking</th><th>Landlord</th><th>Unit</th><th>Stay</th><th>Status</th></tr></thead>`;
   $("#view").innerHTML = `${topBar("Bookings", "Rental Management booking requests from the CRM · " + all.length + " in total")}
@@ -1675,13 +1715,14 @@ function renderBookings(){
 function propIssues(){
   const out = [];
   for (const p of (S.props || [])) {
-    const nm = p.Property_Name || p.Name, ll = nameOf(p.Landlord);
-    if (/test/i.test(ll)) continue;
-    if (!String(p.Rentable_Unit_IDs || p.Listing_ID || "").trim()) out.push({ lvl:2, who:nm, sub:ll, txt:"No units linked: availability cannot sync", fix:"Fill in Rentable Unit IDs on the RM property", url:recUrl("CustomModule92", p.id) });
-    if (!p.Inventory_Upload_Link) out.push({ lvl:3, who:nm, sub:ll, txt:"No inventory upload link", fix:"Create the property folders (rm_create_tenancy_folders)", url:recUrl("CustomModule92", p.id) });
-    else if (!p.Inventory_Received_On) out.push({ lvl:3, who:nm, sub:ll, txt:"Inventory not received yet", fix:"Send the landlord the inventory app and the upload link", url:recUrl("CustomModule92", p.id) });
-    if (!p.Preferences_Submitted_On) out.push({ lvl:3, who:nm, sub:ll, txt:"Property preferences not submitted", fix:"Resend the preferences form to the landlord", url:recUrl("CustomModule92", p.id) });
-    if (/ERROR/i.test(String(p.SG_Availability || ""))) out.push({ lvl:2, who:nm, sub:ll, txt:"Availability sync error", fix:"Check the unit IDs and run rm_sg_sync_property", url:recUrl("CustomModule92", p.id) });
+    const ll = nameOf(p.Landlord); if (/test/i.test(ll)) continue;
+    const g = { 2:[], 3:[] }, fix = { 2:[], 3:[] };
+    if (!String(p.Rentable_Unit_IDs || p.Listing_ID || "").trim()) { g[2].push("no units linked"); fix[2].push("fill in Rentable Unit IDs"); }
+    if (/ERROR/i.test(String(p.SG_Availability || ""))) { g[2].push("availability sync error"); fix[2].push("check the unit IDs and run rm_sg_sync_property"); }
+    if (!p.Inventory_Upload_Link) { g[3].push("no inventory upload link"); fix[3].push("create the property folders"); }
+    else if (!p.Inventory_Received_On) { g[3].push("inventory not received"); fix[3].push("send the inventory app and upload link"); }
+    if (!p.Preferences_Submitted_On) { g[3].push("preferences not submitted"); fix[3].push("resend the preferences form"); }
+    [2,3].forEach(l => { if (g[l].length) { const t = g[l].join(" · "); out.push({ lvl:l, who:propShort(p), sub:p.Name + " · " + ll, txt:t.charAt(0).toUpperCase() + t.slice(1), fix:fix[l].join(" · ").replace(/^./, c => c.toUpperCase()), url:recUrl("CustomModule92", p.id) }); } });
   }
   return out;
 }
