@@ -1,9 +1,9 @@
-﻿# RM PMS · Zoho CRM widget
+# RM PMS · Zoho CRM widget
 
 Rental Management PMS shown as a Web Tab inside Zoho CRM (tab **RM PMS**). It reads and
 writes Zoho CRM data with the permissions of the user who opens it. No keys or servers.
 
-Current version: **v0.6.0**
+Current version: **v0.7.0**
 
 ## Structure
 
@@ -17,12 +17,14 @@ Current version: **v0.6.0**
 
 | View | What it is for |
 | --- | --- |
-| **Overview** | Daily dashboard: 5 key figures, the month at a glance, Today (what needs someone, by deadline), Next 30 days, Tenancies by stage and a collapsed Data to fix |
-| **Tenancies** | List with vetting, key gate, overdue rent and data-gap dots; upcoming vacancies and deposits |
+| **Today** | Tenancies by stage, 5 key figures (incl. bookings to act on), CRM tasks (overdue / today / this week, mark done), the month at a glance, Today list, Next 30 days, data health summary |
+| **Bookings** | RM booking requests from Deals: waiting for the landlord or the payment (hours waiting), confirmed with their tenancy, lost in the last 30 days |
+| **Tenancies** | List with vetting, 5-step key gate bar (vetting, contract, deposit, inventory, first rent), overdue rent and data-gap dots; upcoming vacancies and deposits |
 | **Tenancy page** | Stage bar, Next step with one-click actions, checks grouped by key gate, money, people and follow-up, property rules, month-by-month payments |
-| **Landlords** | One card per landlord: active tenancies, rent, next payout, fee next month, pending actions |
+| **Landlords** | One card per landlord: onboarding checklist (live listings, VAT, preferences, inventory link, inventory, folder), active tenancies, rent, next payout, fee next month, pending actions |
 | **Properties** | Next available date per property with a six-month timeline. From Spotahome bookings; manual Stargate blocks are not included yet |
-| **Finance** | Fee list for Finance (Manual Invoicing sheet columns), landlord statements that reconcile, collections, fee revenue and deductions to review |
+| **Health** | Last run of the payments and availability syncs, open RM tasks, every data gap of tenancies and properties grouped by severity |
+| **Finance** | Fee list for Finance incl. the First half line (Manual Invoicing sheet columns), landlord statements that reconcile, collections, fee revenue and deductions to review |
 
 ## Rules shared with the CRM functions
 
@@ -61,10 +63,19 @@ Current version: **v0.6.0**
 
 1. Copy the new widget.html into app/ and check it is the right one.
 2. Commit and push to main.
-3. Tag the version (git tag v0.6.1, then git push --tags). GitHub Actions packs the widget and attaches the zip to the release.
+3. Tag the version (git tag v0.7.0, then git push --tags). GitHub Actions packs the widget and attaches the zip to the release.
 4. Zoho CRM: Setup > Developer Hub > Widgets > RM PMS > Edit > upload the new zip > Save, then Ctrl + F5.
 
 ## Changelog
+
+### v0.7.0 · 9 Dec 2026
+- New tabs: Bookings (RM deals to act on, confirmed, lost) and Health (automations status and all data gaps).
+- Today: CRM tasks created by rm_daily_stages_and_tasks, grouped by deadline, with Done.
+- Key gate shown as 5 steps; inventory received now counts.
+- Landlord onboarding checklist.
+- "First half" fee lines go to the Finance list.
+- "Show test records" removed: test records are always hidden.
+- New visual system: white header with underline tabs, one brand colour, semantic status colours, three type sizes, counters on tabs.
 
 ### v0.6.0 · 3 Nov 2026
 - Overview rebuilt as a dashboard; finance blocks moved to Finance, vacancies and deposits to Tenancies.
